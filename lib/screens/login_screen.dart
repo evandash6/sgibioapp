@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:reactive_forms/reactive_forms.dart';
-import 'package:sgibio_appv1/theme/app_theme.dart';
-import 'package:sgibio_appv1/services/network_service.dart';
+import 'package:sgibioapp/theme/app_theme.dart';
+import 'package:sgibioapp/services/network_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

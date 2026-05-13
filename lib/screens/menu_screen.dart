@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sgibio_appv1/theme/app_theme.dart';
+import 'package:sgibioapp/theme/app_theme.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
