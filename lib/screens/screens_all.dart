@@ -1,0 +1,12 @@
+export 'package:sgibio_appv1/screens/nuevatemporada_screen.dart';
+export 'package:sgibio_appv1/screens/conteo_screen.dart';
+export 'package:sgibio_appv1/screens/listaconteo_screen.dart';
+export 'package:sgibio_appv1/screens/temporada_screen.dart';
+export 'package:sgibio_appv1/screens/CMonitoreo_screen.dart';
+export 'package:sgibio_appv1/screens/um_screen.dart';
+export 'package:sgibio_appv1/screens/salir_screen.dart';
+export 'package:sgibio_appv1/screens/envios_screen.dart';
+export 'package:sgibio_appv1/screens/capturar_screen.dart';
+export 'package:sgibio_appv1/screens/preparar_screen.dart';
+export 'package:sgibio_appv1/screens/menu_screen.dart';
+export 'package:sgibio_appv1/screens/login_screen.dart';
