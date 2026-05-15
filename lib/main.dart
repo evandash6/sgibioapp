@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
-      title: 'Material App',
+      title: 'SGI-Biodiversidad',
       initialRoute: 'login',
       routes: {
         'login': (context) => LoginScreen(),

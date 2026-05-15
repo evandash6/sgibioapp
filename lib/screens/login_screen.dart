@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
-import 'package:reactive_forms/reactive_forms.dart';
 import 'package:sgibioapp/theme/app_theme.dart';
 import 'package:sgibioapp/services/network_service.dart';
+import 'package:sgibioapp/widgets/custom_forms.dart';
+import 'package:sizer/sizer.dart';
+import 'package:sgibioapp/widgets/widgets_all.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -28,13 +30,12 @@ class _LoginScreenState extends State<LoginScreen> {
     });
   }
 
-  late String texto = (!isOnline) ? 'Sin internet' : 'Entrar';
+  late String texto = (!isOnline) ? 'Sin internet' : 'Inicia sesión';
 
   final form = FormGroup({
     'email': FormControl<String>(
       validators: [Validators.required, Validators.email],
     ),
-
     'password': FormControl<String>(
       validators: [Validators.required, Validators.minLength(6)],
     ),
@@ -42,141 +43,100 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Container(
-          width: double.infinity,
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage('assets/fondo.png'),
-              fit: BoxFit.cover,
-              alignment: Alignment.bottomLeft,
-            ),
-          ),
-          child: SingleChildScrollView(
-            padding: EdgeInsets.only(left: 25, right: 20),
-            child: Column(
-              children: [
-                const SizedBox(height: 40),
-                Image.asset('assets/logo_conafor.png', height: 46),
-                const SizedBox(height: 20),
-                Image.asset('assets/logo_sgibio.png', height: 65),
-                const SizedBox(height: 50),
-                const Text(
-                  'SGIBIO Móvil',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 35,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: 'Times',
-                    color: Colors.black,
-                  ),
+    return Sizer(
+      builder: (BuildContext p1, Orientation p2, ScreenType p3) {
+        return Scaffold(
+          body: SafeArea(
+            child: Container(
+              width: double.infinity,
+              height: double.infinity,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage('assets/fondo.png'),
+                  fit: BoxFit.cover,
+                  opacity: 0.5,
                 ),
-                const SizedBox(height: 100),
-                const Text(
-                  'Ingresa tu correo electrónico y contraseña para iniciar sesión',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 18, color: AppTheme.textPrimary),
+              ),
+              child: SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  left: Adaptive.w(5),
+                  right: Adaptive.w(5),
                 ),
-                const SizedBox(height: 30),
-                ReactiveForm(
-                  formGroup: form,
-                  child: Column(
-                    children: [
-                      ReactiveTextField<String>(
-                        formControlName: 'email',
-                        decoration: InputDecoration(
-                          labelText: 'Correo',
-                          filled: true,
-                          fillColor: AppTheme.background,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                child: Column(
+                  children: [
+                    SizedBox(height: Adaptive.h(8)),
+                    Image.asset(
+                      'assets/logo_conafor.png',
+                      height: Adaptive.h(9),
+                    ),
+                    SizedBox(height: Adaptive.h(.4)),
+                    Image.asset(
+                      'assets/logo_sgibio.png',
+                      height: Adaptive.h(10),
+                    ),
+                    SizedBox(height: Adaptive.h(25)),
+                    ReactiveForm(
+                      formGroup: form,
+                      child: Column(
+                        children: [
+                          CustomReactiveTextField(
+                            formControlName: 'email',
+                            label: 'Correo',
+                            icon: Icons.email_outlined,
+                            keyboardType: TextInputType.emailAddress,
+                            colorfill: AppTheme.background_5,
+                            validationMessages: {
+                              ValidationMessage.required: (_) =>
+                                  'El correo es obligatorio',
+                              ValidationMessage.email: (_) => 'Correo inválido',
+                            },
                           ),
 
-                          prefixIcon: Icon(Icons.email_outlined),
-                        ),
+                          SizedBox(height: Adaptive.h(2.5)),
 
-                        validationMessages: {
-                          ValidationMessage.required: (_) =>
-                              'El correo es obligatorio',
-                          ValidationMessage.email: (_) => 'Correo inválido',
-                        },
-                      ),
-
-                      const SizedBox(height: 20),
-
-                      ReactiveTextField<String>(
-                        formControlName: 'password',
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          labelText: 'Contraseña',
-                          filled: true,
-                          fillColor: AppTheme.background,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                          CustomReactiveTextField(
+                            formControlName: 'password',
+                            label: 'Contraseña',
+                            icon: Icons.lock_outline,
+                            obscureText: true,
+                            colorfill: AppTheme.background_5,
+                            validationMessages: {
+                              ValidationMessage.required: (_) =>
+                                  'La contraseña es obligatoria',
+                            },
                           ),
-                          prefixIcon: Icon(Icons.lock_outline),
-                        ),
-                        validationMessages: {
-                          ValidationMessage.required: (_) =>
-                              'La contraseña es obligatoria',
-                          ValidationMessage.minLength: (_) =>
-                              'Mínimo 6 caracteres',
-                        },
-                      ),
 
-                      const SizedBox(height: 30),
+                          SizedBox(height: Adaptive.h(7)),
 
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppTheme.warning,
-                            foregroundColor: Colors.white,
-
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                          SizedBox(
+                            width: double.infinity,
+                            height: 50,
+                            child: AppButton(
+                              text: 'Iniciar',
+                              type: AppButtonType.warning,
+                              onPressed: () {},
                             ),
                           ),
-
-                          onPressed: () {
-                            if (form.valid) {
-                              print(form.value);
-                            } else {
-                              form.markAllAsTouched();
-                            }
-                          },
-
-                          child: Text(
-                            texto,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 50),
-                const Text(
-                  'Recuerda iniciar sesión en un lugar donde cuentes con conexión a internet, antes de salir a campo',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: AppTheme.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 70),
-              ],
+                    ),
+                    SizedBox(height: Adaptive.h(1.5)),
+                    Text(
+                      'Recuerda iniciar sesión en un lugar donde cuentes con conexión a internet, antes de salir a campo',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: Adaptive.h(1.9),
+                        color: AppTheme.primary,
+                      ),
+                    ),
+                    SizedBox(height: Adaptive.h(5)),
+                  ],
+                ).fadeInDown(),
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

@@ -6,27 +6,27 @@ class MenuScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // return Scaffold(
-    //   appBar: AppBar(
-    //     title: const Text('Menu'),
-    //     centerTitle: true,
-    //     backgroundColor: AppTheme.primary,
-    //   ),
-    //   body: const Center(child: Text('Contenido del screen')),
-    // );
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppTheme.background,
         toolbarHeight: 130,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.center, // Centra las imágenes
+        title: Column(
           children: [
-            Image.asset(
-              'assets/logo_conafor.png',
-              height: 33, // Ajusta el tamaño
+            SizedBox(height: 40),
+            Row(
+              mainAxisAlignment:
+                  MainAxisAlignment.center, // Centra las imágenes
+              children: [
+                Image.asset(
+                  'assets/logo_conafor.png',
+                  height: 40, // Ajusta el tamaño
+                ),
+                SizedBox(width: 80), // Espacio entre imágenes
+                Image.asset('assets/logo_sgibio.png', height: 43),
+              ],
             ),
-            SizedBox(width: 80), // Espacio entre imágenes
-            Image.asset('assets/logo_sgibio.png', height: 35),
+            SizedBox(height: 30),
+            Text('Manuel', style: TextStyle(color: AppTheme.primary)),
           ],
         ),
       ),

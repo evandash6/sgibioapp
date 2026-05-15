@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class AppTheme {
   // Bootstrap style
@@ -9,19 +10,22 @@ class AppTheme {
   static const danger = Color.fromRGBO(156, 35, 72, 1);
   static const warning = Color.fromRGBO(166, 128, 45, 1);
   static const info = Color.fromRGBO(231, 210, 149, 1);
+  static const blue = Colors.blue;
+  static const cyan = Colors.cyan;
+  static const teal = Colors.teal;
 
   static const light = Color(0xFFF8F9FA);
   static const dark = Color(0xFF212529);
 
   static const background = Color(0xFFFFFFFF);
-  static const background_5 = Color.fromARGB(124, 255, 255, 255);
+  static const background_5 = Color.fromARGB(135, 255, 255, 255);
   static const surface = Color(0xFFF5F5F5);
 
   static const textPrimary = Color(0xFF212529);
   static const textSecondary = Color(0xFF6C757D);
 
   static ThemeData lightTheme = ThemeData(
-    useMaterial3: true,
+    useMaterial3: false,
 
     colorScheme: ColorScheme(
       brightness: Brightness.light,
@@ -45,6 +49,11 @@ class AppTheme {
       backgroundColor: primary,
       foregroundColor: Colors.white,
       elevation: 0,
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: primary,
+        statusBarIconBrightness: Brightness.light, // Android
+        statusBarBrightness: Brightness.dark, // iOS
+      ),
     ),
 
     elevatedButtonTheme: ElevatedButtonThemeData(
