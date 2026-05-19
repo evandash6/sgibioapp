@@ -13,6 +13,8 @@ class AppTheme {
   static const blue = Colors.blue;
   static const cyan = Colors.cyan;
   static const teal = Colors.teal;
+  static const lime = Colors.lime;
+  static const indigo = Colors.indigo;
 
   static const light = Color(0xFFF8F9FA);
   static const dark = Color(0xFF212529);
@@ -52,7 +54,7 @@ class AppTheme {
       systemOverlayStyle: SystemUiOverlayStyle(
         statusBarColor: primary,
         statusBarIconBrightness: Brightness.light, // Android
-        statusBarBrightness: Brightness.dark, // iOS
+        statusBarBrightness: Brightness.light, // iOS
       ),
     ),
 

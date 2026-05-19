@@ -54,7 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 image: DecorationImage(
                   image: AssetImage('assets/fondo.png'),
                   fit: BoxFit.cover,
-                  opacity: 0.5,
+                  opacity: 0.4,
                 ),
               ),
               child: SingleChildScrollView(
@@ -103,24 +103,37 @@ class _LoginScreenState extends State<LoginScreen> {
                             validationMessages: {
                               ValidationMessage.required: (_) =>
                                   'La contraseña es obligatoria',
+                              ValidationMessage.minLength: (_) =>
+                                  'Debe tener al menos 6 caracteres',
                             },
                           ),
 
-                          SizedBox(height: Adaptive.h(7)),
+                          SizedBox(height: Adaptive.h(3)),
 
                           SizedBox(
                             width: double.infinity,
                             height: 50,
                             child: AppButton(
                               text: 'Iniciar',
-                              type: AppButtonType.warning,
-                              onPressed: () {},
+                              color: AppTheme.warning,
+                              onPressed: () {
+                                if (form.valid) {
+                                  // Formulario válido
+                                  Navigator.pushReplacementNamed(
+                                    context,
+                                    'menu',
+                                  );
+                                } else {
+                                  // Marca todos los campos como tocados
+                                  form.markAllAsTouched();
+                                }
+                              },
                             ),
                           ),
                         ],
                       ),
                     ),
-                    SizedBox(height: Adaptive.h(1.5)),
+                    SizedBox(height: Adaptive.h(4)),
                     Text(
                       'Recuerda iniciar sesión en un lugar donde cuentes con conexión a internet, antes de salir a campo',
                       textAlign: TextAlign.center,
@@ -131,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     SizedBox(height: Adaptive.h(5)),
                   ],
-                ).fadeInDown(),
+                ).fadeIn(duration: Duration(seconds: 3)),
               ),
             ),
           ),

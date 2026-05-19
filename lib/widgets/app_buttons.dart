@@ -1,41 +1,22 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart' hide Size;
-import 'package:sgibioapp/theme/app_theme.dart';
 
-enum AppButtonType { primary, secondary, danger, warning }
+enum AppButtonType { primary, secondary, danger, warning, success }
 
 class AppButton extends StatelessWidget {
   final String text;
-  final Double? textsize;
+  final double? textsize;
   final VoidCallback? onPressed;
-  final AppButtonType type;
+  final Color color;
   final bool loading;
 
   const AppButton({
     super.key,
     required this.text,
-    this.textsize,
+    this.textsize = 14,
     required this.onPressed,
-    this.type = AppButtonType.primary,
+    this.color = Colors.black,
     this.loading = false,
   });
-
-  Color getBackgroundColor() {
-    switch (type) {
-      case AppButtonType.primary:
-        return AppTheme.primary;
-
-      case AppButtonType.secondary:
-        return Colors.grey;
-
-      case AppButtonType.danger:
-        return Colors.red;
-
-      case AppButtonType.warning:
-        return AppTheme.warning;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,8 +24,8 @@ class AppButton extends StatelessWidget {
       onPressed: loading ? null : onPressed,
 
       style: ElevatedButton.styleFrom(
-        backgroundColor: getBackgroundColor(),
-        textStyle: TextStyle(fontSize: 24),
+        backgroundColor: color,
+        textStyle: TextStyle(fontSize: textsize),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
 

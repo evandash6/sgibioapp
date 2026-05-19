@@ -16,6 +16,7 @@ dependencies:
   flutter_launcher_icons: ^0.14.4
   sizer: ^3.1.3
   flutter_native_splash: ^2.4.7
+  adaptive_dialog: ^2.8.0
 
 dev_dependencies:
   flutter_test:
@@ -29,12 +30,15 @@ flutter_launcher_icons:
 
 flutter_native_splash:
   color: "#FFFFFF"
-  image: assets/logo_conafor.png
+  image: assets/logo_conafor_.png
 
 flutter:
   uses-material-design: true
   assets:
     - assets/logo_conafor.png
     - assets/logo_sgibio.png
+    - assets/logo_conafor_.png
+    - assets/logo_sgibio_.png
     - assets/fondo.png
+    - assets/forest.jpg
 

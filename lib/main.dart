@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
       title: 'SGI-Biodiversidad',
-      initialRoute: 'login',
+      initialRoute: 'menu',
       routes: {
         'login': (context) => LoginScreen(),
         'menu': (context) => MenuScreen(),
