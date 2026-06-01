@@ -30,15 +30,9 @@ flutter_launcher_icons:
 
 flutter_native_splash:
   color: "#FFFFFF"
-  image: assets/logo_conafor_.png
+  image: assets/splash.png
 
 flutter:
   uses-material-design: true
   assets:
-    - assets/logo_conafor.png
-    - assets/logo_sgibio.png
-    - assets/logo_conafor_.png
-    - assets/logo_sgibio_.png
-    - assets/fondo.png
-    - assets/forest.jpg
-
+    - assets/
