@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
-import 'package:reactive_forms/reactive_forms.dart';
 import 'package:sgibioapp/app/theme.dart';
 import 'package:sizer/sizer.dart';
 import '../../shared/widgets/widgets_all.dart';
@@ -14,21 +13,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   bool isOnline = true;
-
-  @override
-  void initState() {
-    super.initState();
-    // checkInternet();
-  }
-
-  // Future<void> checkInternet() async {
-  //   final result = await NetworkService.hasInternet();
-  //   if (!mounted) return;
-  //   setState(() {
-  //     isOnline = result;
-  //   });
-  // }
-  // late String texto = (!isOnline) ? 'Sin internet' : 'Inicia sesión';
+  bool showLoginForm = false;
 
   final form = FormGroup({
     'email': FormControl<String>(
@@ -37,105 +22,213 @@ class _LoginScreenState extends State<LoginScreen> {
     'password': FormControl<String>(
       validators: [Validators.required, Validators.minLength(6)],
     ),
+    'recordarme': FormControl<bool>(value: false),
   });
 
   @override
+  void initState() {
+    super.initState();
+    // checkInternet();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Text('Login');
-    // return Sizer(
-    //   builder: (BuildContext p1, Orientation p2, ScreenType p3) {
-    //     return Scaffold(
-    //       body: SafeArea(
-    //         child: Container(
-    //           width: double.infinity,
-    //           height: double.infinity,
-    //           decoration: BoxDecoration(
-    //             image: DecorationImage(
-    //               image: AssetImage('assets/fondo.png'),
-    //               fit: BoxFit.cover,
-    //               opacity: 0.5,
-    //             ),
-    //           ),
-    //           child: SingleChildScrollView(
-    //             padding: EdgeInsets.only(
-    //               left: Adaptive.w(5),
-    //               right: Adaptive.w(5),
-    //             ),
-    //             child: Column(
-    //               children: [
-    //                 SizedBox(height: Adaptive.h(8)),
-    //                 Image.asset(
-    //                   'assets/logo_conafor.png',
-    //                   height: Adaptive.h(9),
-    //                 ),
-    //                 SizedBox(height: Adaptive.h(.4)),
-    //                 Image.asset(
-    //                   'assets/logo_sgibio.png',
-    //                   height: Adaptive.h(10),
-    //                 ),
-    //                 SizedBox(height: Adaptive.h(25)),
-    //                 ReactiveForm(
-    //                   formGroup: form,
-    //                   child: Column(
-    //                     children: [
-    //                       CustomReactiveTextField(
-    //                         formControlName: 'email',
-    //                         label: 'Correo',
-    //                         icon: Icons.email_outlined,
-    //                         keyboardType: TextInputType.emailAddress,
-    //                         colorfill: AppTheme.backgroundT50,
-    //                         validationMessages: {
-    //                           ValidationMessage.required: (_) =>
-    //                               'El correo es obligatorio',
-    //                           ValidationMessage.email: (_) => 'Correo inválido',
-    //                         },
-    //                       ),
+    return Sizer(
+      builder: (BuildContext p1, Orientation p2, ScreenType p3) {
+        return Scaffold(
+          body: Stack(
+            children: [
+              Positioned.fill(
+                child: Image.asset('assets/fondo.png', fit: BoxFit.cover),
+              ),
 
-    //                       SizedBox(height: Adaptive.h(2.5)),
+              SafeArea(
+                child: Stack(
+                  children: [
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: Image.asset('assets/nubes.png'),
+                    ),
 
-    //                       CustomReactiveTextField(
-    //                         formControlName: 'password',
-    //                         label: 'Contraseña',
-    //                         icon: Icons.lock_outline,
-    //                         obscureText: true,
-    //                         colorfill: AppTheme.backgroundT50,
-    //                         validationMessages: {
-    //                           ValidationMessage.required: (_) =>
-    //                               'La contraseña es obligatoria',
-    //                         },
-    //                       ),
+                    Positioned(
+                      top: Adaptive.h(10),
+                      left: Adaptive.w(11),
+                      width: Adaptive.w(80),
+                      child: Image.asset('assets/logo_conafor.png'),
+                    ),
 
-    //                       SizedBox(height: Adaptive.h(7)),
+                    Positioned(
+                      top: Adaptive.h(23),
+                      left: Adaptive.w(14),
+                      width: Adaptive.w(80),
+                      child: Image.asset('assets/logo_sgibio.png'),
+                    ),
 
-    //                       SizedBox(
-    //                         width: double.infinity,
-    //                         height: 50,
-    //                         child: AppButton(
-    //                           text: 'Iniciar',
-    //                           type: AppButtonType.warning,
-    //                           onPressed: () {},
-    //                         ),
-    //                       ),
-    //                     ],
-    //                   ),
-    //                 ),
-    //                 SizedBox(height: Adaptive.h(1.5)),
-    //                 Text(
-    //                   'Recuerda iniciar sesión en un lugar donde cuentes con conexión a internet, antes de salir a campo',
-    //                   textAlign: TextAlign.center,
-    //                   style: TextStyle(
-    //                     fontSize: Adaptive.h(1.9),
-    //                     color: AppTheme.primary,
-    //                   ),
-    //                 ),
-    //                 SizedBox(height: Adaptive.h(5)),
-    //               ],
-    //             ).fadeInDown(),
-    //           ),
-    //         ),
-    //       ),
-    //     );
-    //   },
-    // );
+                    AnimatedPositioned(
+                      duration: const Duration(seconds: 2),
+                      curve: Curves.easeOutCubic,
+                      top: showLoginForm ? Adaptive.h(28) : Adaptive.h(55),
+                      left: 0,
+                      right: 0,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Image.asset(
+                            'assets/bottom.png',
+                            width: Adaptive.w(100),
+                            fit: BoxFit.cover,
+                          ),
+
+                          Positioned(
+                            top: Adaptive.h(13),
+                            left: 25,
+                            right: 25,
+                            child: Column(
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      showLoginForm = !showLoginForm;
+                                    });
+                                  },
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        showLoginForm
+                                            ? 'CREDENCIALES'
+                                            : 'INGRESAR',
+                                        style: TextStyle(
+                                          color: AppTheme.warning,
+                                          fontSize: 20,
+                                        ),
+                                      ),
+                                      Icon(
+                                        showLoginForm
+                                            ? Icons.arrow_drop_up
+                                            : Icons.arrow_drop_down,
+                                        color: AppTheme.primary,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                const SizedBox(height: 20),
+
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 250),
+                                  switchInCurve: Curves.easeOut,
+                                  switchOutCurve: Curves.easeIn,
+                                  child: showLoginForm
+                                      ? FadeInDown(
+                                          key: const ValueKey('login-form'),
+                                          duration: const Duration(
+                                            milliseconds: 350,
+                                          ),
+                                          from: 20,
+                                          child: ReactiveForm(
+                                            formGroup: form,
+                                            child: Column(
+                                              children: [
+                                                CustomReactiveTextField(
+                                                  formControlName: 'email',
+                                                  label: 'Correo',
+                                                  icon: Icons.email_outlined,
+                                                  keyboardType: TextInputType
+                                                      .emailAddress,
+                                                  colorfill:
+                                                      AppTheme.backgroundT50,
+                                                  validationMessages: {
+                                                    ValidationMessage
+                                                        .required: (_) =>
+                                                        'El correo es obligatorio',
+                                                    ValidationMessage.email:
+                                                        (_) =>
+                                                            'Correo inválido',
+                                                  },
+                                                ),
+
+                                                SizedBox(
+                                                  height: Adaptive.h(2.5),
+                                                ),
+
+                                                CustomReactiveTextField(
+                                                  formControlName: 'password',
+                                                  label: 'Contraseña',
+                                                  icon: Icons.lock_outline,
+                                                  obscureText: true,
+                                                  colorfill:
+                                                      AppTheme.backgroundT50,
+                                                  validationMessages: {
+                                                    ValidationMessage
+                                                        .required: (_) =>
+                                                        'La contraseña es obligatoria',
+                                                  },
+                                                ),
+
+                                                CustomReactiveSwitch(
+                                                  formControlName: 'recordarme',
+                                                  label: 'Recordar usuario',
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        )
+                                      : const SizedBox(
+                                          key: ValueKey('empty-form'),
+                                          height: 0,
+                                        ),
+                                ),
+
+                                const SizedBox(height: 20),
+
+                                AppButton(
+                                  text: showLoginForm
+                                      ? 'Iniciar sesión'
+                                      : 'Entrar',
+                                  textSize: 18,
+                                  onPressed: () {
+                                    if (!showLoginForm) {
+                                      setState(() {
+                                        showLoginForm = true;
+                                      });
+                                    } else {
+                                      form.markAllAsTouched();
+                                      if (form.invalid) {
+                                        return;
+                                      }
+                                    }
+                                  },
+                                  type: showLoginForm
+                                      ? AppButtonType.warning
+                                      : AppButtonType.primary,
+                                ),
+
+                                const SizedBox(height: 20),
+
+                                Text(
+                                  showLoginForm
+                                      ? ''
+                                      : 'Recuerda ingresar sesion al menos una vez, antes de salir a campo.',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(color: AppTheme.primary),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }
