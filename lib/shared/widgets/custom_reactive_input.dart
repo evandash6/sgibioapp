@@ -30,9 +30,8 @@ class CustomReactiveTextField extends StatelessWidget {
       obscureText: obscureText,
       decoration: InputDecoration(
         labelText: label,
-        filled: true,
+        filled: false,
         fillColor: colorfill,
-        border: UnderlineInputBorder(borderRadius: BorderRadius.circular(12)),
         contentPadding: const EdgeInsets.symmetric(vertical: 11),
         prefixIcon: Icon(icon),
       ),
